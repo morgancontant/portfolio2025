@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Carte</title>
+    <link rel="stylesheet" href="style-menu.css">
+</head>
+<body>
+    <div id="moniteur-wrapper">
+      <div class="site-content">
+    <section id="menu">
+        <h1>Nos Menus</h1>
+        <div class="carte">
+
+            <div class="menu">
+                <img src="images/original.jpg" alt="Fish Original">
+                <h2>Fish Original</h2>
+                <div id="affichage"></div>
+                <button>Voir plus</button>
+                <button>Effacer</button>
+           </div>
+           
+            <div class="menu">
+                <img src="images/spicy.jpg" alt="Fish Spicy">
+                <h2>Fish Spicy</h2>
+                <div id="affichage1"></div>
+                <button>Voir plus</button>
+                <button>Effacer</button>
+            </div>
+    
+            <div class="menu">
+                <img src="images/chili.jpg" alt="Fish Chili">
+                <h2>Fish Chili</h2>
+                <div id="affichage2"></div>
+                <button>Voir plus</button>
+                <button>Effacer</button>
+            </div>
+    
+            <div class="menu">
+                <img src="images/cheese.jpg" alt="Fish Cheese">
+                <h2>Fish Cheese</h2>
+                <div id="affichage3"></div>
+                <button>Voir plus</button>
+                <button>Effacer</button>
+            </div>
+        </div>
+
+            <div style="text-align:center; margin-top:30px;">
+        <button id="retour-principal">← Retour à l'accueil</button>
+    </div>
+    </section>
+
+    <script language="Javascript">
+    const aff=document.getElementById("affichage")
+    const aff1=document.getElementById("affichage1")
+    const aff2=document.getElementById("affichage2")
+    const aff3=document.getElementById("affichage3")
+    let bouton=document.getElementsByTagName("button");
+   
+    //menu 1 Fish Original
+    bouton[0].addEventListener("click",affiche);
+    function affiche(){
+        console.log("click");
+        aff.innerHTML="<h3>Le classique indémodable du Fish & Chips.</h3>"
+        aff.innerHTML="<ul><li>Poisson frais pané</li><li>Frites maison</li><li>Sauce tartare maison</li></ul>";
+    }
+    bouton[1].addEventListener("click",efface);
+    function efface(){
+    aff.innerHTML="";
+    }
+
+    //menu 2 Fish Spicy
+    bouton[2].addEventListener("click",affiche1);
+    function affiche1(){
+        console.log("click");
+        aff1.innerHTML="<h3>Pour ceux qui aiment relever leur expérience culinaire !</h3>"
+        aff1.innerHTML="<ul><li>Poisson pané épicé</li><li>Frites croustillantes</li><li>Sauce piquante maison</li></ul>";
+
+    } 
+    bouton[3].addEventListener("click",efface1);
+    function efface1(){
+    aff1.innerHTML="";
+    }
+
+    //menu 3 Fish Chili
+    bouton[4].addEventListener("click",affiche2);
+    function affiche2(){
+        console.log("click");
+        aff2.innerHTML="<h3>Une explosion de saveurs avec une touche de chili !</h3>"
+        aff2.innerHTML="<ul><li>Poisson au chili</li><li>Frites maison épicées</li><li>Salsa fraîche</li></ul>";
+    }
+    bouton[5].addEventListener("click",efface2);
+    function efface2(){
+    aff2.innerHTML="";
+    }
+
+    //menu 4 Fish Cheese
+    bouton[6].addEventListener("click",affiche3);
+    function affiche3(){
+        console.log("click");
+        aff3.innerHTML="<h3>Pour les amateurs de fromage fondant et gourmand.</h3>"
+        aff3.innerHTML="<ul><li>Poisson pané</li><li>Frites maison</li><li>Sauce au cheddar fondant</li></ul>";
+    }
+    bouton[7].addEventListener("click",efface3);
+    function efface3(){
+    aff3.innerHTML="";
+    }
+
+    const retourBtn = document.getElementById("retour-principal");
+retourBtn.addEventListener("click", () => {
+    // Redirige vers la page principale du visualiseur
+    window.location.href = "index.html"; // <-- remplace par le chemin de ta page principale
+});
+
+
+    </script>
+</body>
+</html>
+

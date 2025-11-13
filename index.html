@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Premiere Portfolio</title>
+</head>
+<body>
+  <div class="splash-screen" id="splash">
+    <div class="left">
+      <div class="logo">
+        <div class="brand">
+          <div class="adobe">Adobe</div>
+          <div class="product">Premiere Portfolio</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <p class="illustration">Illustration et design de Morgan Contant pour ce portfolio immersif.</p>
+        <p class="copyright">© 2025 Morgan Contant. Tous droits réservés.<br />
+        Pour plus d'informations et découvrir mon univers, explorez ce portfolio.</p>
+      </div>
+
+      <div class="status">
+        <div class="loading-text" id="loadingText">Initialisation du portfolio<span id="dots">...</span></div>
+        <div class="progress-wrap">
+          <div class="progress">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+          <div class="percent" id="percent">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <img src="img/pexels-steve-1585325.jpg" alt="Artwork" />
+    </div>
+  </div>
+
+  <div class="app-screen" id="app" hidden>
+    <header>
+      <h1>Portfolio — Morgan Contant</h1>
+    </header>
+    <main>
+      <p>Bienvenue ! Ceci est mon portfolio inspiré de Premiere Pro.</p>
+    </main>
+  </div>
+
+  <style>
+
+    :root{
+  --black:#040404;
+  --muted:#bdbdbd;
+  --accent:#ff2b2b; /* rouge adobe */
+  --left-width:44%;
+  --gap:24px;
+  --font-sans: "Helvetica Neue", Arial, Helvetica, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:var(--font-sans);background:#111;color:#fff}
+
+.splash-screen{
+  display:flex;
+  height:100vh;
+  width:100%;
+  overflow:hidden;
+  align-items:stretch;
+}
+
+/* LEFT PANEL */
+.left{
+  width:var(--left-width);
+  min-width:360px;
+  background:var(--black);
+  padding:44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  margin-bottom:8px;
+}
+.adobe-mark{
+  width:48px;height:48px;border-radius:6px;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:22px;color:#fff;line-height:1;
+  transform:translateY(-2px);
+}
+.brand{
+  display:flex;flex-direction:column;
+  margin-top:2px;
+}
+.adobe{
+  font-weight:1000;color:var(--accent);font-size:38px;letter-spacing:0.4px;
+}
+.product{
+  font-weight:1000;font-size:38px;color:#fff;margin-top:6px;
+  line-height:0.95;
+}
+
+/* Meta text */
+.meta{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5}
+.meta p{margin:8px 0;opacity:0.95}
+
+/* Bottom status area */
+.status{margin-top:20px}
+.loading-text{font-size:15px;color:#fff;margin-bottom:12px}
+#dots{display:inline-block; width:2ch; text-align:left;}
+
+/* Progress */
+.progress-wrap{display:flex;align-items:center;gap:12px}
+.progress{flex:1;height:8px;background:#222;border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff7b7b,#ff2b2b);border-radius:999px;transition:width 0.2s linear}
+.percent{min-width:48px;text-align:right;font-weight:700;color:var(--muted);font-size:13px}
+
+/* RIGHT ART */
+.right{
+  flex:1;
+  background:linear-gradient(180deg,#0b1220,#182034);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+}
+.right img{
+  height:100%;
+  width:1100px;
+  object-fit:cover;
+  display:block;
+  box-shadow: -40px 0 120px rgba(0,0,0,0.6) inset;
+}
+
+/* App screen (after loading) */
+.app-screen{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  background:#0f1720;
+  color:#e7e7e7;
+}
+.app-screen header h1{margin:0;font-size:28px}
+.app-screen button{
+  padding:10px 16px;border-radius:8px;border:0;background:#ff2b2b;color:#fff;font-weight:700;cursor:pointer;
+}
+
+/* Responsive */
+@media (max-width:880px){
+  .splash-screen{flex-direction:column}
+  .left{width:100%;min-width:initial;padding:20px}
+  .right{height:40vh}
+  .product{font-size:28px}
+}
+
+  </style>
+
+<script>
+// Récupération des éléments
+const progressBar = document.getElementById('progressBar');
+const percentEl = document.getElementById('percent');
+let dotsEl = document.getElementById('dots'); // let car on va rebind
+const loadingText = document.getElementById('loadingText');
+const splash = document.getElementById('splash');
+const app = document.getElementById('app');
+const restartBtn = document.getElementById('restart');
+
+let pct = 0;
+let dotState = 0;
+
+// animate three dots
+setInterval(() => {
+  dotState = (dotState + 1) % 4; // 0..3
+  if (dotsEl) dotsEl.textContent = '.'.repeat(dotState);
+}, 400);
+
+// simulate loading progress
+function startLoading(duration = 8000) {
+  pct = 0;
+  progressBar.style.width = '0%';
+  percentEl.textContent = '0%';
+  const intervalMs = 50;
+  const steps = Math.ceil(duration / intervalMs);
+  let step = 0;
+
+  const timer = setInterval(() => {
+    step++;
+    const t = step / steps;
+    const eased = Math.pow(t, 0.9);
+    pct = Math.min(100, Math.round(eased * 100));
+    progressBar.style.width = pct + '%';
+    percentEl.textContent = pct + '%';
+
+ if (pct < 25) {
+  loadingText.innerHTML = 'Initialisation du portfolio<span id="dots">...</span>';
+} else if (pct < 60) {
+  loadingText.innerHTML = 'Chargement des projets<span id="dots">...</span>';
+} else if (pct < 95) {
+  loadingText.innerHTML = 'Préparation des animations<span id="dots">...</span>';
+} else {
+  loadingText.innerHTML = 'Finalisation du portfolio<span id="dots">...</span>';
+}
+
+
+    // rebind dotsEl
+    const newDots = document.getElementById('dots');
+    if (newDots) dotsEl = newDots;
+
+    // fin du chargement
+    if (step >= steps) {
+      clearInterval(timer);
+      setTimeout(() => {
+        splash.style.transform = 'translateY(-10px) scale(0.99)';
+        splash.style.opacity = 0;
+        splash.style.transition = 'opacity 700ms ease, transform 700ms ease';
+        setTimeout(() => {
+          splash.hidden = true;
+          app.hidden = false;
+          // Redirection après le chargement
+          window.location.href = 'index2.html';
+        }, 700);
+      }, 300);
+    }
+
+  }, intervalMs);
+}
+
+// lancement automatique
+startLoading(5000);
+
+// restart
+restartBtn.addEventListener('click', () => {
+  app.hidden = true;
+  splash.hidden = false;
+  // reset visuals
+  splash.style.opacity = 1;
+  splash.style.transform = 'none';
+  // reset inner dots et text
+  document.getElementById('loadingText').innerHTML = 'Initialisation de l\'application<span id="dots">...</span>';
+  dotsEl = document.getElementById('dots');
+  // restart loading
+  startLoading(4000);
+});
+</script>
+
+</body>
+</html>

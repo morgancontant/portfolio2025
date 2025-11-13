@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Professionnel FX</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Chakra Petch', sans-serif;
+  background: #111;
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.8;
+    overflow: hidden;
+
+}
+
+.carrousel {
+  position: relative;
+  width: 99%;
+  max-width: 1200px; /* pour grands écrans */
+  margin: 5vh auto;
+  overflow: hidden;
+  border-radius: 1em;
+  box-shadow: 0 1em 2.5em rgba(0,0,0,0.7);
+  height: 420px;
+}
+
+.slides {
+  position: relative;
+  width: 100%;
+  height: 430px; /* max hauteur écran */
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%; /* même taille pour toutes les slides */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2em 3em;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 1s ease, transform 1s ease;
+  overflow: hidden;
+
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Titres et texte */
+.slide h3 {
+  font-size: 3vw; /* proportionnel à l’écran */
+  margin-bottom: 1em;
+  text-shadow: 0 0 0.5em #fff, 0 0 1em rgba(255,255,255,0.5);
+}
+
+.slide p, .slide ul {
+  font-size: 1.5vw; /* proportionnel à l’écran */
+  max-width: 80%;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.slide ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+
+.slide li {
+  margin-bottom: 0.8em;
+}
+
+.slide p strong, .slide li strong {
+  color: black;
+  text-shadow: 0 0 0.3em #fff;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.slide p strong:hover, .slide li strong:hover {
+  transform: scale(1.1);
+  text-shadow: 0 0 0.5em #ff9f1c, 0 0 1em rgba(255,159,28,0.6);
+}
+
+/* Photo profil */
+.photo-profil img {
+  width: 10vw;
+  max-width: 140px;
+  border-radius: 0.5em;
+  margin-bottom: 1.5em;
+  transition: transform 1s ease, box-shadow 1s ease;
+}
+
+.slide.active .photo-profil img {
+  transform: rotateY(360deg) scale(1.05);
+  box-shadow: 0 0 1em #7c6fff, 0 0 2em rgba(124,111,255,0.5);
+}
+
+/* Navigation */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 0.5em 1em;
+  font-size: 2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 2;
+  transition: background 0.3s;
+}
+.nav-btn:hover { background: rgba(0,0,0,0.8); }
+.prev { left: 1em; }
+.next { right: 1em; }
+
+/* Slides colorées avec même hauteur */
+.premiere, .after, .dark, .blender, .php, .mysql {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2em 3em;
+}
+
+/* Couleurs / gradients bien distincts */
+.premiere { background: linear-gradient(135deg, #3f3cbb, #7c6fff); }   /* violet/bleu */
+.after    { background: linear-gradient(135deg, #ff4d4d, #ff9999); }   /* rouge/rose */
+.dark     { background: linear-gradient(135deg, #222222, #555555); }   /* gris foncé */
+.blender  { background: linear-gradient(135deg, #ffb347, #ffcc33); }   /* orange/jaune */
+.php      { background: linear-gradient(135deg, #4fc3f7, #0288d1); }   /* bleu clair / bleu */
+.mysql    { background: linear-gradient(135deg, #00e676, #00c853); }   /* vert vif */
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .slide, .premiere, .after, .dark, .blender, .php, .mysql { padding: 2em 2em; height: 440px;  overflow: hidden;}
+  .slide h3 { font-size: 3vw; }
+  .slide p, .slide ul { font-size: 2vw; }
+  .photo-profil img { width: 12vw; }
+  .nav-btn { font-size: 1.5rem; padding: 0.5em; }
+
+
+}
+
+@media (max-width: 768px) {
+  .slide, .premiere, .after, .dark, .blender, .php, .mysql { padding: 1.5em 1em; height: 440px; }
+  .slide h3 { font-size: 5vw; }
+  .slide p, .slide ul { font-size: 3vw; }
+  .photo-profil img { width: 20vw; max-width: 100px; }
+  .nav-btn { font-size: 1.2rem; padding: 0.3em 0.5em; }
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="carrousel">
+  <div class="slides">
+
+    <!-- À propos -->
+    <div class="slide premiere active">
+      <div class="photo-profil"><img src="images/1743755024211-_1_.jpg" alt="Morgan"></div>
+      <h3>À propos</h3>
+      <p>Je m'appelle <strong>Morgan</strong> et je suis un étudiant en <strong>2ᵉ année de BUT MMI</strong>. Mon univers tourne autour de <strong>l’audiovisuel</strong>, du <strong>design graphique</strong> et de la <strong>création de contenus originaux</strong>. J’aime imaginer, construire et donner vie à des projets où se mêlent <strong>image, son, narration et interactivité</strong>. J’ai un faible pour le <strong>cinéma</strong> et la <strong>mise en scène</strong>, où l’émotion passe par le <strong>montage</strong>. C’est dans cet univers que je m’épanouis pleinement.</p>
+    </div>
+
+    <!-- Formation -->
+    <div class="slide after">
+      <h3>Formation</h3>
+      <p>Actuellement en <strong>2ᵉ année de BUT MMI</strong> à l’<strong>IUT de Rouen</strong> – campus d’<strong>Elbeuf</strong>, je suis formé à une approche pluridisciplinaire mêlant <strong>développement web</strong>, <strong>design graphique</strong>, <strong>audiovisuel</strong> et <strong>communication</strong>. Cette formation me permet d’acquérir des <strong>compétences techniques</strong> tout en développant ma <strong>créativité</strong>. J’apprends à créer des <strong>expériences numériques interactives</strong> et à comprendre les enjeux de la <strong>narration visuelle et sonore</strong>.</p>
+    </div>
+
+    <!-- Expériences -->
+    <div class="slide dark">
+      <h3>Expériences</h3>
+      <ul>
+        <li><strong>Conseil d’Institut</strong> – Représentation étudiante et participation aux décisions</li>
+        <li><strong>BDE La Bête</strong> – Organisation et animation d’événements</li>
+        <li><strong>Intérimaire</strong> – Missions ponctuelles pour financer mes études</li>
+      </ul>
+    </div>
+
+    <!-- Compétences -->
+    <div class="slide php">
+      <h3>Compétences</h3>
+      <ul>
+        <li><strong>Web :</strong> HTML, CSS, JavaScript, jQuery, Bootstrap, WordPress, PHP, MySQL</li>
+        <li><strong>Montage vidéo :</strong> Premiere Pro, After Effects, Audition</li>
+        <li><strong>Graphisme / 3D :</strong> Photoshop, Illustrator, Blender</li>
+        <li><strong>Gestion de projet :</strong> Trello, méthode Gantt</li>
+        <li><strong>Conception d’interfaces (UX/UI) :</strong> Framer</li>
+      </ul>
+    </div>
+
+    <!-- Objectifs -->
+    <div class="slide blender">
+      <h3>Objectifs</h3>
+      <p>Je souhaite évoluer dans <strong>l’audiovisuel</strong> et le <strong>cinéma</strong>, en explorant la <strong>mise en scène</strong> et la <strong>narration visuelle</strong>. Mon objectif est de développer des projets <strong>cinématographiques originaux</strong>, capables de transmettre des <strong>émotions fortes</strong> et des <strong>messages puissants</strong> à travers l’image et le son.</p>
+    </div>
+
+    <!-- Centres d’intérêt -->
+    <div class="slide mysql">
+      <h3>Centres d’intérêt</h3>
+      <p><strong>Jeu d’acteur comique</strong>, <strong>cinéma</strong>, <strong>photographie</strong>, <strong>cuisine</strong>, <strong>voyages</strong> et <strong>musique</strong> : disciplines qui nourrissent ma créativité et inspirent mes projets.</p>
+    </div>
+
+  </div>
+
+  <button class="nav-btn prev">&#10094;</button>
+  <button class="nav-btn next">&#10095;</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+let index = 0;
+const total = slides.length;
+
+function showSlide(i){
+  slides.forEach(slide => slide.classList.remove('active'));
+  slides[i].classList.add('active');
+  index = i;
+}
+
+prevBtn.addEventListener('click', ()=>{ showSlide((index-1+total)%total); resetAuto(); });
+nextBtn.addEventListener('click', ()=>{ showSlide((index+1)%total); resetAuto(); });
+
+let autoSlide = setInterval(()=>{ showSlide((index+1)%total); }, 6000);
+function resetAuto(){
+  clearInterval(autoSlide);
+  autoSlide = setInterval(()=>{ showSlide((index+1)%total); }, 6000);
+}
+</script>
+</body>
+</html>

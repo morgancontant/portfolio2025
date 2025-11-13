@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adobe Premiere Portfolio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Slab:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #111;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            height: 50px;
+            background: #1c1c1c;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid #333;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-family: 'Roboto Slab', serif;
+             font-size: 2rem; /* ajuste selon ton besoin */
+    color: #fff; /* couleur par défaut du texte */
+        }
+h1 .red {
+    color: #e50914; /* rouge identique à ton accent */
+}
+        header nav a {
+            margin-left: 20px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* centre horizontalement */
+            justify-content: flex-start;
+            /* colle en haut */
+            padding-top: 20px;
+            /* petit espace depuis le haut */
+            background: #111;
+        }
+
+        .sidebar {
+            width: 60px;
+            background: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+            border-right: 1px solid #333;
+        }
+
+        .tool {
+            width: 40px;
+            height: 40px;
+            margin: 10px 0;
+            background: #333;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tool:hover {
+            background: #e50914;
+        }
+
+        .viewer {
+            flex: 3;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+        }
+
+        .preview {
+            width: 70%;
+            /* largeur du visualiseur */
+            max-width: 900px;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            bottom: 10px;
+            left: 100px;
+        }
+
+
+        .preview video {
+            width: 900px;
+            height: 450px;
+            background: #000;
+        }
+
+        .preview-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+            background: #1a1a1a;
+            border-top: 1px solid #333;
+        }
+
+        .preview-controls button {
+            margin: 0 5px;
+            padding: 5px 10px;
+            background: #e50914;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .preview-controls button:hover {
+            background: #b00610;
+        }
+
+        .properties {
+            width: 250px;
+            background: #1a1a1a;
+            border-left: 1px solid #333;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .properties h3 {
+            color: #e50914;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .property-item {
+            margin-bottom: 10px;
+        }
+
+        .property-item label {
+            font-size: 12px;
+            color: #ccc;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .property-item input,
+        .property-item select {
+            width: 100%;
+            padding: 5px;
+            background: #333;
+            border: none;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        .timeline-container {
+            height: 400px;
+            background: #181818;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-top: 1px solid #333;
+            position: relative;
+            z-index: 12;
+
+        }
+
+        .timeline-header {
+            height: 30px;
+            display: flex;
+            border-bottom: 1px solid #333;
+        }
+
+        .timeline-header div {
+            flex: 1;
+            text-align: center;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .tracks {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            padding: 5px;
+        }
+
+        .track {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            position: relative;
+            overflow:hidden;
+            overflow-y: hidden;
+            overflow-x: hidden;
+
+        }
+
+        .track-name {
+            width: 85px;
+            text-align: right;
+            margin-right: 10px;
+            font-size: 12px;
+            color: #ccc;
+            overflow:hidden;
+            overflow-y: hidden;
+        }
+
+        .clips {
+            flex: 1;
+            position: relative;
+            height: 50px;
+            background: #222;
+            border: 1px solid #333;
+            overflow-x: auto;
+        }
+
+        .clip {
+            position: absolute;
+            top: 5px;
+            height: 40px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s;
+            overflow:hidden;
+            overflow-y: hidden;
+    font-weight: bold;
+        }
+
+        .clip:hover {
+            transform: scale(1.05);
+        }
+
+        .playhead {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e50914;
+            z-index: 10;
+        }
+
+        ::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #888;
+        }
+
+
+        .preview iframe {
+            width: 900px;
+            height: 450px;
+            /* Réduit ici */
+            background: #000;
+        }
+
+        .video-box {
+            display: inline-block;
+            /* bordure rouge */
+            border-radius: 12px;
+            /* coins arrondis */
+            padding: 10px;
+            /* espace autour de la vidéo */
+            background: #111;
+            /* couleur de fond autour de la vidéo */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            /* ombre */
+            margin-bottom: 35px;
+            /* espace sous la boîte */
+        }
+
+        .bin-title {
+            position: relative;
+            left: 10px;
+            bottom: 5px;
+        }
+        /* S’assurer que la vidéo prend toute la largeur de la boîte */
+    </style>
+
+    <style>
+        :root {
+            --bg: #141414;
+            --panel: #1b1b1b;
+            --panel-2: #222;
+            --accent: #e50914;
+            --muted: #9ea3a8;
+            --thumb: #3a3a3a;
+            --hover: #2a2a2a;
+            --green: #3cb043;
+            --font-sans: "Helvetica Neue", Arial, Helvetica, sans-serif;
+
+        }
+
+
+
+        .container {
+            width: 510px;
+            height: calc(920px - 390px);
+            /* 46px = hauteur de la bottom-bar */
+            position: absolute;
+            /* fixée à l’écran */
+            top: 60px;
+            /* colle parfaitement en haut */
+            left: 10px;
+            /* à gauche de l’écran */
+            border-radius: 8px;
+            /* coins carrés */
+            overflow: hidden;
+            background: linear-gradient(#121212, #161616);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+        }
+
+        .bin-header {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            background: #222;
+            border-bottom: 1px solid #333;
+        }
+
+        .left-h {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title {
+            font-weight: 600;
+            color: #e7e7e7;
+            font-size: 14px;
+            letter-spacing: 0.2px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 6px;
+            border-radius: 3px;
+            background: #171717;
+            border: 1px solid #222;
+            width: 200px;
+        }
+
+        .search input {
+            width: 220px;
+            background: transparent;
+            border: 0;
+            color: #ddd;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .content {
+            display: flex;
+            flex: 1;
+            /* occupe tout l’espace entre header et bottom-bar */
+            min-height: 0;
+            /* permet au scroll interne de fonctionner */
+        }
+
+        .bin-column {
+            flex: 1;
+            /* prend tout l’espace restant dans .content */
+            display: flex;
+            flex-direction: column;
+            background: var(--panel);
+            width: 100px;
+        }
+
+        .bin-toolbar {
+            height: 36px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-bottom: 1px solid #202020;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* Zone vignettes */
+        .thumbs-list {
+            flex: 1;
+            overflow-y: auto;
+            max-height: calc(10px * 4 + 110px * 3);
+            /* 4 lignes visibles + 3 gaps */
+        }
+
+        .thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            /* 4 colonnes */
+            grid-auto-rows: 110px;
+            /* hauteur fixe pour chaque plan */
+            gap: 5px;
+            /* espace entre les plans */
+            width: 240px;
+        }
+
+        .thumb {
+            background: #111;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #202020;
+            display: flex;
+            flex-direction: column;
+            height: 110px;
+            transition: background 0.2s;
+        }
+
+        .thumb:hover {
+            background: var(--hover);
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 8px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .name {
+            color: #e6e6e6;
+            font-weight: 500;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            max-width: 120px;
+        }
+
+        .bottom-bar {
+            height: 44px;
+            background: linear-gradient(#141414, #111);
+            border-top: 1px solid #202020;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            position: absolute;
+            top: 485px;
+            z-index: 9;
+            width: 510px;
+            /* empêche la bottom-bar d’être réduite */
+        }
+
+        .icons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 34px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #191919;
+            border: 1px solid #232323;
+            color: var(--muted);
+            cursor: default;
+            font-size: 18px;
+        }
+
+        .icon-btn.green {
+            background: linear-gradient(#2fae57, #2fbf6b);
+            color: #033;
+            font-weight: 700;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+        }
+
+        .icon-label {
+            font-size: 12px;
+            color: var(--muted);
+            position: absolute;
+            left: 350px;
+        }
+
+        .right-panel {
+            width: 260px;
+            background: var(--panel-2);
+            border-left: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .right-header {
+            padding: 10px;
+            border-bottom: 1px solid #222;
+            font-weight: 600;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+<h1><a href="index2.html"><span class="red">Adobe</span> Premiere Portfolio</a></h1>
+
+
+        <nav>
+            <a href="#">Fichier</a>
+            <a href="#">Édition</a>
+            <a href="#">Séquence</a>
+            <a href="#">Effets</a>
+            <a href="#">Fenêtre</a>
+            <a href="#">Aide</a>
+        </nav>
+    </header>
+
+    <div class="main">
+
+        <div class="preview">
+            <!-- Iframe YouTube non répertoriée -->
+<div class="video-box">
+    <div class="bin-title">Portfolio_2025.prproj</div>
+
+    <!-- Vidéo locale -->
+    <video id="localVideo" width="100%" height="450" autoplay muted loop>
+        <source src="video/Minimal_Stomp.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+    </video>
+
+    <!-- Iframe YouTube masquée -->
+    <iframe id="youtubePlayer" width="100%" height="450" style="display:none;"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
+            
+        </div>
+    </div>
+    <div class="timeline-container">
+        <div class="timeline-header">
+            <div>00:00</div>
+            <div>00:05</div>
+            <div>00:10</div>
+            <div>00:15</div>
+            <div>00:20</div>
+            <div>00:25</div>
+            <div>00:30</div>
+            <div>00:35</div>
+            <div>00:40</div>
+        </div>
+        <div class="tracks">
+
+            <!-- Track Vidéo 1 -->
+            <div class="track">
+                <div class="track-name">Profil</div>
+                <div class="clips">
+                    <div class="clip" data-start="0" data-duration="88">Mon profil</div>
+                </div>
+
+            </div>
+
+            <!-- Track Vidéo 2 -->
+            <div class="track">
+                <div class="track-name">Projets</div>
+                <div class="clips">
+                    <div class="clip" data-start="0" data-duration="7">Green Award</div>
+                    <div class="clip" data-start="7" data-duration="7" >Surftruck</div>
+                    <div class="clip" data-start="14" data-duration="7">Ticoréa</div>
+                    <div class="clip" data-start="21" data-duration="7">Film Noir</div>
+                    <div class="clip" data-start="28" data-duration="7">Foodtruck</div>
+                    <div class="clip" data-start="35" data-duration="7">The Bike Repair</div>
+                    <div class="clip" data-start="42" data-duration="7">Billeterie d'Art</div>
+                    <div class="clip" data-start="49" data-duration="7">Le Rire Médecin</div>
+                    <div class="clip" data-start="56" data-duration="7">Overtime</div>
+                    <div class="clip" data-start="63" data-duration="7">Maison Sport Santé</div>
+
+                </div>
+            </div>
+
+            <div class="track">
+                <div class="track-name">Compétences</div>
+                <div class="clips">
+                    <div class="clip" data-start="25" data-duration="7">Entreprendre</div>
+                    <div class="clip" data-start="32" data-duration="7">Exprimer</div>
+                    <div class="clip" data-start="39" data-duration="7">Développer</div>
+                    <div class="clip" data-start="46" data-duration="7">Concevoir</div>
+                    <div class="clip" data-start="58" data-duration="7">Comprendre</div>
+                    <div class="clip" data-start="65" data-duration="7">Travailler en équipe</div>
+                    <div class="clip" data-start="72" data-duration="7">Communiquer</div>
+                    
+                </div>
+            </div>
+
+            <div class="track">
+                <div class="track-name">Contact</div>
+                <div class="clips">
+                    <div class="clip" data-start="79" data-duration="11">Mon contact</div>
+
+                </div>
+            </div>
+
+            <!-- Track Audio 1 -->
+            <div class="track">
+                <div class="track-name">Audio 2</div>
+                <div class="clips">
+                    <div class="clip" data-start="0" data-duration="10">Musique</div>
+                    <div class="clip" data-start="10" data-duration="5">Ambiance</div>
+                    <div class="clip" data-start="15" data-duration="3">FX Court</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <script>
+const clips = document.querySelectorAll('.clip');
+const youtubePlayer = document.getElementById('youtubePlayer');
+const localVideo = document.getElementById('localVideo');
+
+// Couleurs pour les clips
+clips.forEach((clip, index) => {
+  const hue = Math.round((index / clips.length) * 360);
+  clip.style.background = `hsl(${hue}, 70%, 50%)`;
+});
+
+// Timeline position
+const pixelsPerSecond = 20;
+clips.forEach(clip => {
+    const start = parseFloat(clip.dataset.start);
+    const duration = parseFloat(clip.dataset.duration);
+    clip.style.left = start * pixelsPerSecond + 'px';
+    clip.style.width = duration * pixelsPerSecond + 'px';
+});
+
+// Changer la vidéo quand on clique sur un clip
+const clipVideos = {
+  "Mon profil": "projets/carrousel.html",
+  "Green Award": "k5g7o0_Fmuk",
+  "Surftruck": "VIDEO_ID_2",
+  "Ticoréa": "VIDEO_ID_3",
+  "Film Noir": "1ocRGSjO6s4",
+  "Foodtruck": "projets/fish&chips/index.html",
+  "The Bike Repair": "VIDEO_ID_6",
+  "Billeterie d'Art": "VIDEO_ID_7",
+  "Le Rire Médecin": "VIDEO_ID_8",
+  "Overtime": "glntNY7iQ-g",
+  "Maison Sport Santé": "by3N64ryxJk"
+};
+
+clips.forEach(clip => {
+  clip.addEventListener('click', () => {
+    const title = clip.textContent.trim();
+    const videoId = clipVideos[title];
+    if (!videoId) return;
+
+    // Si c’est un fichier HTML local
+    if (videoId.endsWith(".html")) {
+      youtubePlayer.src = videoId;
+      youtubePlayer.style.display = "block"; // montrer iframe
+      localVideo.style.display = "none"; // cacher la vidéo locale
+    } else if (videoId.startsWith("VIDEO_ID_")) {
+      // Si c'est juste un placeholder, on ne fait rien
+      return;
+    } else {
+      // Sinon c’est un ID YouTube
+      youtubePlayer.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1`;
+      youtubePlayer.style.display = "block"; // montrer iframe
+      localVideo.style.display = "none"; // cacher la vidéo locale
+    }
+  });
+});
+
+
+</script>
+
+
+    <div class="container" role="region" aria-label="Chutier">
+        <!-- Header -->
+        <div class="bin-header">
+            <div class="left-h">
+                <div class="title">Bibliothèques</div>
+                <div class="subtitle">Portfolio_2025.prproj</div>
+            </div>
+            <div class="search" aria-hidden="true">
+                🔎 <input aria-label="Recherche" placeholder="Rechercher..." />
+            </div>
+        </div>
+
+        <!-- Content: left column thumbnails + decorative scroll, right small preview -->
+        <div class="content">
+
+            <div class="bin-column" aria-hidden="false">
+                <div class="bin-toolbar">
+                    <div style="font-size:13px;color:var(--muted)">Mes outils</div>
+                </div>
+                <div class="thumbs-wrap">
+                    <!-- decorative right scrollbar area (non fonctionnelle) -->
+                    <div class="thumbs-scroll-frame" aria-hidden="true">
+                        <div class="decor-scroll" aria-hidden="true">
+                            <div class="track">
+                            </div>
+                        </div>
+
+                        <!-- inner scrollable list of thumbnails (you can scroll inside) -->
+                        <div class="thumbs-list" role="list">
+                            <div class="thumbs-grid">
+                                <!-- Repeat thumbnails; using your uploaded image -->
+                                <div class="thumb" role="listitem">
+                                    <img src="img/Adobe_Premiere_Pro_CC_icon.svg.png" alt="Plan 1">
+                                    <div class="meta">
+                                        <div class="name">PremierePro.mov</div>
+                                        <div class="duration">16:03</div>
+                                    </div>
+                                </div>
+
+                                <div class="thumb" role="listitem">
+                                    <img src="img/Adobe_After_Effects_CC_icon.svg.png" alt="Plan 2">
+                                    <div class="meta">
+                                        <div class="name">AfterEffects.mov</div>
+                                        <div class="duration">7:07</div>
+                                    </div>
+                                </div>
+
+                                <div class="thumb" role="listitem">
+                                    <img src="img/Adobe_Illustrator_CC_icon.svg.png" alt="Plan 3">
+                                    <div class="meta">
+                                        <div class="name">Illustrator.mov</div>
+                                        <div class="duration">6:02</div>
+                                    </div>
+                                </div>
+
+                                <div class="thumb" role="listitem">
+                                    <img src="img/Adobe_Audition_CC_icon_(2020).svg.png" alt="Plan 4">
+                                    <div class="meta">
+                                        <div class="name">Audition.mov</div>
+                                        <div class="duration">9:09</div>
+                                    </div>
+                                </div>
+
+                                <!-- add more items to visually demonstrate vertical scroll -->
+                                <div class="thumb" role="listitem">
+                                    <img src="img/Adobe_Photoshop_CC_icon.svg.png" alt="Plan 5">
+                                    <div class="meta">
+                                        <div class="name">Photoshop.mov</div>
+                                        <div class="duration">4:12</div>
+                                    </div>
+                                </div>
+                                <div class="thumb" role="listitem">
+                                    <img src="img/Blender_logo_no_text.svg.png" alt="Plan 6">
+                                    <div class="meta">
+                                        <div class="name">Blender.obj</div>
+                                        <div class="duration">3:20</div>
+                                    </div>
+                                </div>
+                                <div class="thumb" role="listitem">
+                                    <img src="img/framer-1.svg" alt="Plan 7">
+                                    <div class="meta">
+                                        <div class="name">Framer.mov</div>
+                                        <div class="duration">2:14</div>
+                                    </div>
+                                </div>
+                                <div class="thumb" role="listitem">
+                                    <img src="img/HTML5_logo_and_wordmark.svg.png" alt="Plan 8">
+                                    <div class="meta">
+                                        <div class="name">HTML.mov</div>
+                                        <div class="duration">1:01</div>
+                                    </div>
+
+                                </div>
+                                <div class="thumb" role="listitem">
+                                    <img src="img/CSS3_logo_and_wordmark.svg.png" style="width: 80px; position: relative; left: 15px;" alt="Plan 9">
+                                    <div class="meta">
+                                        <div class="name">CSS.mov</div>
+                                        <div class="duration">3:20</div>
+                                    </div>
+
+                                </div>
+
+                                <div class="thumb" role="listitem">
+                                    <img src="img/javascript-logo-javascript-icon-transparent-free-png.webp" alt="Plan 10">
+                                    <div class="meta">
+                                        <div class="name">Javascript.mov </div>
+                                        <div class="duration">9:09</div>
+                                    </div>
+
+                                </div>
+
+                                <div class="thumb" role="listitem">
+                                    <img src="img/5968313.png" alt="Plan 11">
+                                    <div class="meta">
+                                        <div class="name">MySQL.mov</div>
+                                        <div class="duration">1:01</div>
+                                    </div>
+
+                                </div>
+
+                                <div class="thumb" role="listitem">
+                                    <img src="img/PHP-logo.svg.png" alt="Plan 12">
+                                    <div class="meta">
+                                        <div class="name">PHP.mov</div>
+                                        <div class="duration">6:02</div>
+                                    </div>
+
+                                </div>
+
+                            </div> <!-- /thumbs-grid -->
+                        </div> <!-- /thumbs-list -->
+                    </div> <!-- /thumbs-scroll-frame -->
+                </div> <!-- /thumbs-wrap -->
+
+                <!-- bottom icons -->
+                <div class="bottom-bar" aria-hidden="true">
+                    <div class="icons" style="padding-left:6px">
+                        <!-- stylo vert -->
+                        <div class="icon-btn green" title="Stylo">✎</div>
+                        <!-- logo plan (clapper/plan) -->
+                        <div class="icon-btn" title="Plan">🎬</div>
+                        <!-- curseur -->
+                        <div class="icon-btn" title="Curseur">🖱️</div>
+                        <!-- loupe -->
+                        <!-- fichier -->
+                        <div class="icon-btn" title="Nouveau Fichier">📁</div>
+                        <!-- chutier -->
+                        <div class="icon-btn" title="Chutier">🗂️</div>
+                    </div>
+                </div>
+
+            </div> <!-- /bin-column -->
+
+              <!-- Fenêtre modale -->
+<aside class="right-panel" aria-hidden="true">
+    <div class="right-header">Aperçu</div>
+    <div id="project-info" class="project-info">
+        <h2 id="project-title"></h2>
+        <p id="project-description">Cliquez sur un plan de la trame pour voir le projet.</p>
+    </div>
+</aside>
+
+        </div> <!-- /content -->
+
+    </div> <!-- /container -->
+
+
+    <div class="container2">
+
+        <div class="lumetri">
+            <div class="section">
+                <h2>Lumetri Color</h2>
+                <input type="text" placeholder="Input LUT...">
+                <button id="autoBtn">Reset</button>
+            </div>
+
+            <div class="section">
+                <h2>Couleur</h2>
+                <label>Temperature</label>
+                <input type="range" min="-100" max="100" value="0" id="temperature">
+
+                <label>Tint</label>
+                <input type="range" min="-100" max="100" value="0" id="tint">
+
+                <label>Saturation</label>
+                <input type="range" min="0" max="200" value="100" id="saturation">
+            </div>
+
+            <div class="section">
+                <h2>Light</h2>
+                <label>Exposure</label>
+                <input type="range" min="-100" max="100" value="0" id="exposure">
+
+                <label>Highlights</label>
+                <input type="range" min="0" max="200" value="100" id="highlight">
+
+                <label>Contrast</label>
+                <input type="range" min="0" max="200" value="100" id="contrast">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const videoBox = document.querySelector('.video-box');
+
+        function updateFilters() {
+            const temp = parseInt(document.getElementById('temperature').value);
+            const tint = parseInt(document.getElementById('tint').value);
+            const sat = parseInt(document.getElementById('saturation').value);
+            const exposure = parseInt(document.getElementById('exposure').value);
+            const contrast = parseInt(document.getElementById('contrast').value);
+
+            // Temperature = bleu <-> orange
+            const tempFilter = `sepia(${Math.abs(temp) / 100}) saturate(${150 + Math.abs(temp)}%) hue-rotate(${temp}deg)`;
+            // Tint = vert <-> magenta
+            const tintFilter = `hue-rotate(${tint}deg)`;
+
+            videoBox.style.filter = `
+    ${tempFilter}
+    ${tintFilter}
+    saturate(${sat}%)
+    brightness(${100 + exposure}%)
+    contrast(${contrast}%)
+  `;
+        }
+
+        // Écouteurs
+        document.querySelectorAll('input[type=range]').forEach(input => {
+            input.addEventListener('input', updateFilters);
+        });
+
+        // Auto button reset
+        document.getElementById('autoBtn').addEventListener('click', () => {
+            document.querySelectorAll('input[type=range]').forEach(input => {
+                if (input.id === 'saturation' || input.id === 'highlight' || input.id === 'contrast') {
+                    input.value = 100;
+                } else {
+                    input.value = 0;
+                }
+            });
+            updateFilters();
+        });
+
+        updateFilters();
+    </script>
+
+    <style>
+        .container2 {
+            display: flex;
+            gap: 20px;
+        }
+
+        .lumetri {
+            background: #2c2c2c;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        .lumetri h2 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-bottom: 10px;
+            -webkit-appearance: none;
+            height: 10px;
+            border-radius: 5px;
+            background: #555;
+            outline: none;
+        }
+
+        /* Dégradé pour Temperature */
+        #temperature {
+            background: linear-gradient(to right, #002fff, #ff3d00);
+        }
+
+        /* Dégradé pour Tint */
+        #tint {
+            background: linear-gradient(to right, #00ff90, #ff00a0);
+        }
+
+        button,
+        input[type="text"] {
+            background: #444;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 20px);
+        }
+
+/* Lumetri en haut à droite */
+.lumetri {
+    position: absolute;
+    top: 60px; /* sous le header */
+    right: 10px;
+    width: 300px;
+    height: 530px;
+    max-width: 90%;
+    z-index: 100;
+}
+
+/* Media Queries pour petits écrans */
+@media (max-width: 1024px) {
+    .lumetri {
+        position: relative;
+        top: 0;
+        right: 0;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .video-box {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .preview {
+        width: 100%;
+    }
+
+    .timeline-container {
+        height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .bin-column, .right-panel {
+        width: 100%;
+    }
+
+    .thumbs-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+}
+
+    </style>
+
+
+<style>
+
+    /* Fenêtre modale */
+.modal {
+  display: none; /* caché par défaut */
+  position: fixed;
+  z-index: 1000; 
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; 
+  background-color: rgba(0,0,0,0.7); 
+}
+
+.modal-content {
+  background-color: #fefefe;
+  color: #000;
+  margin: 10% auto; /* centré */
+  padding: 20px;
+  border: 2px solid #004C70;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 600px;
+}
+
+.close {
+  color: #004C70;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #ff2b2b;
+}
+
+.project-info {
+    padding: 15px;
+    font-size: 14px;
+    color: #fff;
+    overflow-y: auto;
+    max-height: 400px; /* ajuste selon la hauteur du panneau */
+}
+
+.project-info h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #e50914;
+}
+
+.project-info p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* === MEDIA QUERIES POUR PETITS ÉCRANS === */
+@media (max-width: 1024px) {
+    .lumetri {
+        position: relative;
+        top: 0;
+        right: 0;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .video-box {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .preview {
+        width: 100%;
+    }
+
+    .timeline-container {
+        height: auto;
+    }
+
+    .container {
+        width: 100%;
+        left: 0;
+        top: 60px;
+    }
+
+    .bottom-bar {
+        width: 100%;
+        top: auto;
+        bottom: 0;
+        position: fixed;
+    }
+
+    .container2 {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .bin-column, .right-panel {
+        width: 100%;
+    }
+
+    .thumbs-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+
+    .sidebar {
+        flex-direction: row;
+        width: 100%;
+        height: 60px;
+        padding: 5px 0;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        overflow-x: auto;
+    }
+
+    .tool {
+        margin: 0 5px;
+    }
+
+    .viewer {
+        flex-direction: column;
+    }
+
+    .preview, .preview video, .preview iframe {
+        width: 100%;
+        height: auto;
+    }
+
+    .properties {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #333;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 5px;
+    }
+
+    .container {
+        height: auto;
+    }
+
+    .lumetri {
+        height: auto;
+    }
+
+    .timeline-header, .track {
+        font-size: 10px;
+    }
+
+    .track-name {
+        width: 60px;
+        font-size: 10px;
+    }
+
+    .clip {
+        font-size: 10px;
+        height: 30px;
+        top: 2px;
+    }
+
+    .playhead {
+        width: 1px;
+    }
+
+    .modal-content {
+        width: 90%;
+        margin: 20% auto;
+    }
+
+    .project-info {
+        max-height: 300px;
+    }
+}
+
+/* Micro-ajustements pour très petits écrans (≤ 400px) */
+@media (max-width: 400px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .bin-toolbar {
+        font-size: 11px;
+        padding: 4px 6px;
+    }
+
+    .search input {
+        width: 120px;
+    }
+
+    .icon-label {
+        left: 250px;
+        font-size: 10px;
+    }
+
+    .thumbs-grid {
+        grid-auto-rows: 80px;
+        gap: 3px;
+    }
+
+    .thumb img {
+        height: 60px;
+    }
+
+    .bottom-bar {
+        height: 40px;
+    }
+
+    .lumetri h2 {
+        font-size: 16px;
+    }
+
+    input[type="range"] {
+        height: 8px;
+    }
+
+    button, input[type="text"] {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+/* Burger pour mobile */
+.burger-btn {
+    display: none;
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    background: var(--accent);
+    border-radius: 5px;
+    z-index: 200;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: #fff;
+}
+
+/* Pour écrans ≤ 768px */
+@media (max-width: 768px) {
+    /* Cache tout sauf le moniteur et la timeline */
+    .lumetri,
+    .container2,
+    .bin-column,
+    .right-panel,
+    .properties,
+    .sidebar,
+    .bin-toolbar {
+        display: none !important;
+    }
+
+    /* Conteneur principal : centrer le moniteur */
+    .viewer {
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+    }
+
+    /* Moniteur vidéo centré */
+    .preview,
+    .video-box {
+        display: block !important;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    /* Timeline complète et scrollable horizontalement si nécessaire */
+    .timeline-container {
+        width: 100% !important;
+        overflow-x: auto; /* permet de scroller la timeline */
+        white-space: nowrap; /* empêche le retour à la ligne des clips */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tracks {
+        display: flex !important;
+        flex-direction: column;
+        min-width: 900px; /* largeur minimale pour que la timeline reste complète */
+    }
+
+    .track {
+        display: flex;
+        overflow-x: visible;
+    }
+
+    .clips {
+        min-width: 900px; /* garantit que la timeline ne se coupe pas */
+        overflow-x: auto; /* scroll si nécessaire */
+    }
+
+    .clip {
+        flex-shrink: 0; /* empêche les clips de se rétrécir */
+    }
+}
+
+
+
+
+
+</style>
+<div class="burger-btn">☰</div>
+
+<script>
+
+
+// Sélection des éléments du panneau
+const projectTitle = document.getElementById('project-title');
+const projectDesc = document.getElementById('project-description');
+
+// Exemple de descriptions pour chaque clip
+const projectInfo = {
+  "Green Award": "J'ai réalisé un court-métrage sur le thème de <strong>l'utilisation des transports en commun</strong> pour un avenir plus durable, monté sur <strong>Adobe Premiere Pro</strong>. Le projet inclut l'utilisation de la caméra, avec le travail du <strong>cameraman</strong>, <strong>perchiste</strong> et de l'équipe technique. Grâce à des techniques de prise de vue, un montage dynamique, des effets visuels et un <strong>sound design</strong> soigné, le film sensibilise à la mobilité responsable et à l'importance de la protection de l'environnement.",
+    "Surftruck": "<strong>Création d’un logo typographique</strong> pour un surftruck, un véhicule itinérant dédié à la location de matériel de surf, inspiré d’un univers rétro et solaire. <span>L’objectif était de <strong>mettre en valeur le potentiel expressif d’une typographie</strong> en la modifiant graphiquement pour incarner l’esprit de liberté, de mouvement et de vagues associé à la culture surf.</span>",
+    "Ticoréa": "<strong>Ticoréa</strong> est un projet de communication autour du concept <strong>Ticolas Market</strong>, un restaurant-boutique bistronomique mêlant <strong>art</strong>, <strong>design</strong> et <strong>écoresponsabilité</strong>.<br>J’ai imaginé une <strong>stratégie de communication ciblée</strong>, réalisé un <strong>spot radio immersif et créatif</strong>, développé une <strong>identité visuelle</strong> cohérente pour valoriser l’univers du lieu et toucher une cible sensible à la bistronomie et au design, ainsi qu’un <strong>site web dédié aux pop-up stores</strong>",
+    "Film Noir": "<strong>Projet de court-métrage noir inspiré des films des années 50</strong>, réalisé avec <strong>Adobe Premiere Pro</strong>. Le tournage a eu lieu dans des décors naturels, créant une atmosphère sombre et immersive. En post-production, l’étalonnage a été utilisé pour renforcer les contrastes et ajouter une ambiance dégradée, tandis que la bande-son jazz a apporté une touche authentique. Le montage a permis de jouer sur le rythme, renforçant l’intensité et la tension du film.",
+    "Foodtruck": "Ce projet consiste en la création d'un site web pour un <strong>food truck spécialisé dans les fish and chips</strong>. J'ai utilisé <strong>HTML</strong> et <strong>CSS</strong> pour concevoir la structure et le design, en apportant une touche dynamique avec <strong>JavaScript</strong>. Le site offre une expérience interactive, en mettant en valeur l'ambiance conviviale et gourmande du food truck, tout en offrant une navigation fluide et moderne.",
+    "The Bike Repair": "<strong>The Bike Repair</strong> est un projet d’identité visuelle pour un atelier communautaire de réparation de vélos. Je me suis inspiré du mouvement <strong>Bauhaus</strong>, qui privilégie une approche fonctionnelle et géométrique. Réalisé avec <strong>Photoshop</strong> pour les visuels et <strong>Illustrator</strong> pour les éléments géométriques, il reflète les valeurs techniques et sociales du projet, créant une identité moderne et accessible.",
+    "Billeterie d'Art": "Ce projet consiste en la réalisation d’un <strong>site de billetterie pour des événements culturels</strong>. J’ai développé ce site en <strong>PHP</strong> avec une base de données <strong>MySQL</strong> (via <strong>PDO</strong>), en combinant <strong>HTML</strong> et <strong>CSS</strong> pour l’interface. Le site permet aux utilisateurs de <strong>créer un compte, réserver ou annuler des billets</strong>, tout en offrant un <strong>back-office sécurisé</strong> pour l’administration des événements. Le projet met en avant mes compétences en <strong>gestion de base de données, sécurité web, et logique serveur</strong>.",
+    "Le Rire Médecin": "<strong>Le Rire Médecin</strong> est un projet de conception d’une mascotte destinée à renforcer la communication de l’association du même nom. À travers une approche ludique et empathique, notre mascotte vise à désamorcer la peur des soins chez les enfants hospitalisés. Ce travail mêle <strong>storytelling</strong>, <strong>design narratif</strong> et <strong>analyse des usages</strong> pour toucher à la fois les enfants, les familles et les soignants. Ce projet repose sur une démarche stratégique incluant identité visuelle, scénarisation, et application mobile éducative.",
+    "Overtime": "<strong>Overtime</strong> est un projet en cours dans le cadre de la <strong>formation MMI</strong>. Le travail s’articule autour de plusieurs objectifs : imaginer un service culturel immersif, concevoir une <strong>charte graphique complète</strong> (logo, typographies, palette chromatique, univers visuel…), réaliser des <strong>supports de communication</strong> (affiches, flyers, cartes de visite, maquettes web) et développer des <strong>visuels immersifs</strong> pour valoriser les espaces patrimoniaux.",
+    "Maison Sport Santé": "Réalisation d’une vidéo éducative sur le mal de dos pour le Centre Maison Sport Santé d’Elbeuf. Le projet combine des <strong>interviews</strong> d’un bénéficiaire et d’un spécialiste, des séquences <strong>informatives</strong> expliquant les exercices et conseils du centre, ainsi que des <strong>animations After Effects</strong> pour illustrer les mouvements et renforcer la compréhension. J’ai supervisé le tournage, assuré le montage sur <strong>Adobe Premiere Pro</strong> et travaillé le <strong>sound design</strong> pour rendre la vidéo dynamique et pédagogique. L’objectif est de sensibiliser le public aux bonnes pratiques pour prévenir et soulager les douleurs dorsales tout en offrant un contenu attractif et accessible."
+
+};
+
+// Mettre à jour le panneau quand on clique sur un clip
+document.querySelectorAll('.clip').forEach(clip => {
+  clip.addEventListener('click', () => {
+    const title = clip.textContent.trim();
+    projectTitle.textContent = title;
+
+    // On affiche le texte avec mise en forme HTML
+    projectDesc.innerHTML = projectInfo[title] || "Aucune description disponible pour ce projet.";
+  });
+});
+
+// Affichage par défaut (exemple)
+projectTitle.textContent = defaultProject;
+projectDesc.innerHTML = projectInfo[defaultProject];
+
+const burger = document.querySelector('.burger-btn');
+const lumetri = document.querySelector('.lumetri');
+const container2 = document.querySelector('.container2');
+
+burger.addEventListener('click', () => {
+    if(lumetri.style.display === 'block') {
+        lumetri.style.display = 'none';
+        container2.style.display = 'none';
+    } else {
+        lumetri.style.display = 'block';
+        container2.style.display = 'flex';
+    }
+});
+
+
+</script>
+
+</body>
+
+</html>

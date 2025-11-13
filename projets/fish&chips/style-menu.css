@@ -1,0 +1,165 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pacifico', cursive;
+    background-color: #F5E8D0; 
+    color: #333;
+    line-height: 1.6;
+}
+
+#menu {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+h1 {
+    text-align: center; 
+    color: #004C70; 
+    font-size: 4em;
+}
+
+p, h3 {
+    font-size: 1.5em;
+}
+
+ul {
+    font-size: 1.5em;
+}
+
+.carte {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* permet aux cartes de passer à la ligne sur petits écrans */
+}
+
+.menu {
+    width: 300px;
+    border: 5px solid #004C70; 
+    border-radius: 15px; 
+    background-color: #e6f7ff; 
+    padding: 20px;
+    text-align: center;
+    color: #004C70; 
+}
+
+.menu img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #007acc; 
+    color: white;
+    border-radius: 25px; 
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #005fa3; 
+}
+
+/* ------------------ MEDIA QUERIES ------------------ */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 3em;
+    }
+
+    p, h3, ul {
+        font-size: 1.3em;
+    }
+
+    .menu {
+        width: 250px;
+        padding: 15px;
+    }
+}
+
+/* Smartphones */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+
+    p, h3, ul {
+        font-size: 1.2em;
+    }
+
+    .menu {
+        width: 80%; /* prend presque toute la largeur */
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .carte {
+        gap: 15px;
+        flex-direction: column; /* cartes empilées */
+        align-items: center;
+    }
+
+    button {
+        width: 80%;
+        font-size: 1em;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+
+    p, h3, ul {
+        font-size: 1em;
+    }
+
+    .menu {
+        width: 90%;
+        padding: 10px;
+    }
+
+    button {
+        width: 90%;
+        font-size: 0.9em;
+    }
+}
+
+/* Moniteur wrapper */
+#moniteur-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* pas de scrollbars */
+}
+
+/* Zoom pour que le site tienne dans le moniteur */
+#moniteur-wrapper .site-content {
+    width: 1920px;   /* largeur originale de ton site */
+    height: 500px;  /* hauteur originale */
+    transform: scale(0.5); /* ajuste ce chiffre pour que ça tienne */
+    transform-origin: top left; /* ancre le zoom en haut à gauche */
+}
+
+#retour-principal {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    background-color: #007acc;
+    color: white;
+    cursor: pointer;
+}
+
+#retour-principal:hover {
+    background-color: #005fa3;
+}
+
+
